@@ -195,15 +195,16 @@ for s in (1, -1):
     cub.append(hull(box(79.2, 80.0, s * (HW - 0.1), s * HW, 52.3, 54.0), box(79.2, 80.0, s * (HW - 0.1), s * (HW + 0.95), 53.3, 54.0)))
     ek += cub
     koyu += cub
-    # KIRPI II yazisi
-    c, w = kalin_yazi("KİRPİ II", 3.0)
+    # KIRPI II yazisi: harf cizgisi 0.4'un altina inmeyen en kucuk boy
+    c, w = kalin_yazi("KİRPİ II", 2.4)
     if s > 0:
         c = c.mirror([1, 0]).translate([w, 0])
-    yz_ = c.translate([135.6 - w, 33.4])
+    yz_ = c.translate([(131.8 if s > 0 else 129.1) - w / 2, 33.2])
     ek.append(yan(yz_, s, -0.1, 0.35))
     koyu.append(yan(yz_, s, -0.1, 0.35))
     for x, z in ((108.5, 34.0), (108.5, 37.0), (118.5, 37.0), (140.0, 36.5)):
-        ek.append(civata_y(x, z, s))
+        if s > 0 or x != 118.5:                       # sagda panjurun yeri
+            ek.append(civata_y(x, z, s))
 
 # sol yan: uzun yatay boru (yalniz solda)
 boru = cylx(14.0, 63.0, HW + 0.5, 38.6, 0.85, 24) + box(14.0, 63.0, HW - 0.1, HW + 0.5, 37.9, 39.3)
@@ -221,17 +222,33 @@ def sondurucu(x, s, z0):
     return g
 
 
-for x, s, z in ((10.5, 1, 35.0), (39.0, -1, 34.0)):
-    g = sondurucu(x, s, z)
-    ek.append(g)
-    kirmizi.append(g)
+g = sondurucu(10.5, 1, 35.0)
+ek.append(g)
+kirmizi.append(g)
 
-# sag kaput yaninda hava izgarasi
-p = rect(110.5, 32.4, 117.5, 38.0)
-pn = yan(p, -1, -0.3, 0.3)
+
+def yatik_tup(x, s, z, aci=35.0):
+    """Arkaya dogru yukselen tup ve altindaki 45 derece besik."""
+    g = cylx(-4.0, 4.4, 0, 0, 1.5, 32)
+    g += Manifold.cylinder(1.4, 0.7, 1.5, 32).rotate([0, 90, 0]).translate([-5.39, 0, 0])
+    g += box(-6.2, -5.3, -0.55, 0.55, -0.55, 0.55)
+    koy = lambda m: m.rotate([0, aci, 0]).translate([x, s * (HW + 0.9), z])
+    alt_yari = g ^ box(-7, 5, -2, 2, -2, 0)
+    taban = alt_yari.rotate([0, aci, 0]).scale([1, 0.04, 1]).translate([x, s * (HW - 0.05), z - 2.4])
+    return koy(g), hull(koy(alt_yari), taban) + koy(g)
+
+
+tup, besik = yatik_tup(38.5, -1, 39.8)
+ek.append(besik)
+kirmizi.append(tup)
+
+# sag kaput yaninda dikey siyah panjur: kaput yan egimini izler
+_ye = HW - (44.9 - 38.0) * 6.9 / 9.6                   # egik yuzun z=44.9'daki yari genisligi
+pn = c_yz(cs([(-HW + 2.5, 35.4), (-HW, 35.4), (-HW - 0.6, 36.0), (-HW - 0.6, 38.0), (-_ye - 0.7, 44.9), (-_ye + 2.0, 44.9)]), 113.6, 119.4)
+pn ^= xz([[113.0, 30.0], [120.0, 30.0], [120.0, 44.0], [113.0, 45.2]], -40, 0)
 ek.append(pn)
-for z in np.arange(33.3, 37.0, 1.3):
-    oyuk.append(yan(p.offset(-0.7, JT) ^ rect(100, z, 130, z + 0.6), -1, -0.3, 1))
+citalar = union(box(114.3, 118.7, -40, 0, float(z), float(z) + 0.5) for z in np.arange(36.4, 43.8, 1.15))
+oyuk.append((pn - pn.translate([0, 0.6, 0])) ^ citalar)
 koyu.append(pn)
 
 # stepne yatagi (sag arka)
@@ -274,9 +291,9 @@ def ayna(x, s, yb, zb, yk, gy=3.6, gz=5.4):
     return kol + kafa
 
 
-aynalar = [ayna(93.0, 1, HW, 43.5, 29.0, 3.4, 4.8), ayna(137.0, 1, HW - 0.6, 35.4, 30.6, 4.4, 3.8),
-           ayna(113.0, -1, HW - 1.5, 39.8, 28.6, 4.0, 4.2)]
-aynalar.append(box(112.2, 113.8, -30.4, -26.8, 50.0, 57.4))          # sagdaki ikinci ayna ustte
+aynalar = [ayna(108.0, 1, 22.7, 42.5, 28.8, 3.4, 4.8), ayna(140.5, 1, HW - 0.8, 39.1, 29.6, 3.4, 3.4),
+           ayna(112.5, -1, 22.7, 42.5, 28.6, 4.0, 4.2)]
+aynalar.append(box(111.7, 113.3, -30.4, -26.8, 54.4, 60.4))          # sagdaki ikinci ayna ustte
 ek += aynalar
 koyu += aynalar
 
@@ -425,12 +442,29 @@ for s in (1, -1):
     akoyu.append(kara ^ box(140, 150, -30, 30, 15, 17.2))
 vinc_kutu = box(143.0, 148.0, -5.0, 5.0, 10.6, 15.2)
 aek.append(vinc_kutu)
-akoyu.append(vinc_kutu ^ box(140, 150, -3.6, 3.6, 10, 14.4))
-for y in np.arange(-3.4, 3.0, 1.1):
-    aoyuk.append(box(147.4, 149, float(y), float(y) + 0.45, 11.2, 14.0))
-kanca = box(147.6, 149.0, -0.9, 0.9, 15.0, 18.4)
-aek.append(kanca)
+akoyu.append(vinc_kutu ^ box(140, 150, -4.2, 4.2, 10.9, 14.8))
+aoyuk.append(box(146.2, 150, -3.6, 3.6, 11.2, 14.4))
+tambur = Manifold.cylinder(7.3, 1.6, 1.6, 48).rotate([-90, 0, 0]).translate([146.6, -3.65, 12.8])
+for y in np.arange(-2.6, 2.4, 1.0):
+    tambur -= (Manifold.cylinder(0.4, 2.0, 2.0, 48) - Manifold.cylinder(0.4, 1.2, 1.2, 48)).rotate([-90, 0, 0]).translate([146.6, float(y), 12.8])
+asonra.append(tambur)
+akoyu.append(tambur)
+
+
+def kanca_yap():
+    """Halka, sap ve J agiz (y, z); tampondan 45 derece cikar (parca ters basilir)."""
+    halka = daire(0, 17.6, 1.2) - daire(0, 17.6, 0.5)
+    agiz = (daire(0.5, 15.6, 1.35) - daire(0.5, 15.6, 0.6)) ^ rect(-3, 13, 3, 15.6)
+    p = halka + rect(-0.85, 15.55, -0.1, 16.7) + agiz + rect(1.1, 15.55, 1.85, 16.4)
+    x0, x1 = 148.2, 149.0                     # ust arkasi tampon yuzunu (z 19.6) asmaz
+    return p.extrude(x1 - x0).transform([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, -1, x1 - x0]])
+
+
+kanca = kanca_yap()
+halat = box(147.9, 148.45, -0.3, 0.3, 13.5, 15.0)                          # tamburdan kancaya
+asonra += [kanca, halat]
 akirmizi.append(kanca)
+akoyu.append(halat)
 
 # burun yuzu alt farlar ve izgara
 aek.append(izgara_ek)

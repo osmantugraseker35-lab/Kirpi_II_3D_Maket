@@ -5,6 +5,8 @@
 
 BMC **KİRPİ II 4x4** zırhlı personel taşıyıcısının yalnız dış görünüşünü gösteren durağan sergi maketi.
 
+Henüz basılıp denenmedi.
+
 ![3/4 görünüm](render_34.png)
 
 ## Hizmette olduğunun kaynağı
@@ -19,7 +21,7 @@ Boy, en ve yükseklik [BMC teknik özellikler sayfasındaki](https://www.bmc.com
 | | Gerçek | Maket |
 |---|---|---|
 | Boy | 7425 mm | gövde yaklaşık 147 mm; stepne arkadan 8 mm taşar, toplam 154,8 |
-| En | 2880 mm | 57,6 mm (çamurluklar); stepne ve aynalarla 67,8 |
+| En | 2880 mm | 57,6 mm (çamurluklar); stepne ve aynalarla 66,3 |
 | Yükseklik | 2900 mm | tavan 58,4–60 mm; silah istasyonuyla 75 mm |
 
 Dingil aralığı (92,9 mm, yaklaşık 4,6 m), teker çapı (24,8 mm), cam, kapı ve tavan yerleri BMC galerisindeki yan, ön ve arka görsellerden oranlanmıştır. Stand 168 x 75 mm.
@@ -69,8 +71,8 @@ Her yanda boşluk 0,13 mm, ağızlar pahlı.
 
 ## Dış ayrıntılar
 
-- Ön: iki parçalı eğik ön cam ve tel kafesi, yatay çıtalı ızgara, iki yanda üçer far kutusu, tampon, vinç, kaput çubukları.
-- Yanlar: kapı camı ve dörder küçük panjurlu pencere, altlarında atış deliği kapakları, kapı olukları, menteşe ve kollar, üç basamak, aynalar, solda uzun boru, iki yangın söndürücü, sağ kaput ızgarası, KİRPİ II yazısı.
+- Ön: iki parçalı eğik ön cam ve tel kafesi, yatay çıtalı ızgara, iki yanda üçer far kutusu, tampon, tamburu görünen vinç ve kanca, kaput çubukları.
+- Yanlar: kapı camı ve dörder küçük panjurlu pencere, altlarında atış deliği kapakları, kapı olukları, menteşe ve kollar, üç basamak, aynalar, solda uzun boru, iki yangın söndürücü (sağdaki yatık), sağ kaput yanında dikey siyah panjur, KİRPİ II yazısı.
 - Arka: kapı ve menteşeleri, havalandırma ızgarası, çapraz yarıklı iki kutu, stop lambaları, stepne vinci, çeki donanımı.
 - Tavan: silah istasyonu, açık kapak siperi, ızgaralı kutu, kaçış kapakları, iki projektör, iki anten, kaldırma mapaları.
 - Tekerler: V dizili sırt blokları, on delikli jant.
@@ -86,7 +88,8 @@ Her yanda boşluk 0,13 mm, ağızlar pahlı.
 - Alt yüz, süspansiyon ve aktarma organları sadeleştirildi; aks ve direksiyon kolları yoktur.
 - Kamuflaj sınırları gerçek desenle birebir değildir ve araçtan araca değişir.
 - Ön cam kafesi ve ızgara çıtaları baskı için gerçeğinden seyrek ve kalındır.
-- Bilerek konmayanlar: firma logosu, kablolar, halat, lastik yanağı yazıları.
+- KİRPİ II yazısı 2,4 mm yüksek ve 11,3 mm uzundur (boyun %8'i). Gerçekte yaklaşık %4'tür; 0,4 mm harf çizgisi için daha küçültülmedi.
+- Bilerek konmayanlar: firma logosu, kablolar, çeki halatı, lastik yanağı yazıları.
 
 ## Dosyalar ve yeniden üretme
 
