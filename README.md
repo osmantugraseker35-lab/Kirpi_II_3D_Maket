@@ -42,7 +42,7 @@ Dingil aralığı (92,9 mm, yaklaşık 4,6 m), teker çapı (24,8 mm), cam, kap�
 
 0,4 mm uç, 0,12 mm katman, 3 duvar, %15 dolgu, destek yok. Her parça A1 mini ve Ender-3 V3 SE tablasına düz sığar.
 Cam kafesi ve panjur çıtaları 0,45–0,5 mm'dir; dış duvarı yavaş (20–30 mm/s) basın. Antenler ve kaput ucundaki çubuklar 1,1 mm çapındadır, temizlerken kırılabilir.
-Namlu çok küçüktür (1,4 x 1,4 x 15,4 mm), kenarlık ekleyin ya da yerine 1,4 mm kare çubuk kullanın.
+Namlu çok küçüktür (1,4 x 1,4 x 15,4 mm), kenarlık ekleyin ya da yerine 1,4 mm kare çubuk kullanın (ucunu pah yuvasına girecek şekilde törpüleyin).
 `renksiz_STL` tek renk baskı içindir. Kamuflaj yalnız `renkli_OBJ` ve `renkli_GLB` dosyalarındadır.
 
 ## Geçmeler
@@ -52,19 +52,21 @@ Her yanda boşluk 0,13 mm, ağızlar pahlı.
 | Birleşme | Pim | Giriş | En ince cidar |
 |---|---|---|---|
 | Alt şase – üst gövde | ayrı D kama | her yarıda 4,2 mm | 8 mm üstü |
-| Teker – dingil (4 adet) | D, teker ekseninden 1,15 mm kaçık | 4,5 mm | ağızda 0,5 mm, içeride 0,7 mm |
+| Teker – dingil (4 adet) | D, teker ekseninden 1,15 mm kaçık | 4,5 mm | ağızda 0,6 mm, içeride 0,7 mm |
 | Stepne – üst gövde | D, teker pimiyle aynı | 4,5 mm | 0,6 mm üstü |
 | Kule – üst gövde | D | 4,5 mm | 0,8 mm üstü |
-| Namlu – kule | kare 1,4 mm | 3,8 mm | yanlarda 0,8 mm üstü, dipte 0,65 mm |
+| Namlu – kule | dik yamuk (alt 2,0, üst 0,4, yükseklik 1,4 mm) | 3,8 mm | ağızda 0,6 mm, içeride 0,8 mm, dip 6 mm üstü |
 
 ![montaj kesitleri](render_montaj.png)
 
 ## Montaj sırası
 
+Yapıştırılacaklar: D kama, teker, stepne, namlu ve kule pimleri. Kule D pimle oturduğu için dönmez, yapıştırılmazsa düşebilir. Stand yapıştırılmaz, araç yuvalara yalnız oturur.
+
 1. D kamayı alt şaseye takın, üst gövdeyi üstüne oturtun. Kamanın düz yüzü tek yönü bırakır.
 2. Dört tekeri dingillere takın, D düzlüğü üstte kalır.
 3. Stepneyi sağ arka yuvaya takın.
-4. Namluyu kuleye, kuleyi tavandaki D pime oturtun.
+4. Namluyu kuleye (pimin eğik yüzü yukarı ve namlu ağzındaki çıkıntı tarafına bakar, yalnız bu yönde girer), kuleyi tavandaki D pime oturtun.
 5. Maketi standdaki teker yuvalarına oturtun.
 
 ![parçalar](render_parcalar.png)

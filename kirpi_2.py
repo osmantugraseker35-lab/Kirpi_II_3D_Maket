@@ -96,9 +96,9 @@ def teker_koy(x, z, s, yic):
     return g + pim, {"lastik": g - j - d, "kum": j, "koyu": (pim - g) + d}, pim
 
 
-def teker_yuva(x, z, s, yuz):
+def teker_yuva(x, z, s, yuz, pah=0.2):
     """Duvar yuzu |y| = yuz; yuva iceri dogru."""
-    m = socket(D_TEK, 4.9, 0.2).rotate([90, 0, 0]).translate([x, yuz, z])
+    m = socket(D_TEK, 4.9, pah).rotate([90, 0, 0]).translate([x, yuz, z])
     return m if s > 0 else m.mirror([0, 1, 0])
 
 
@@ -426,7 +426,7 @@ for xc in AKS:
                 yay -= cylz(xc + dx, s * 16.6, z, z + 0.5, 3, seg=24) - cylz(xc + dx, s * 16.6, z - 1, z + 1, 1.15, seg=24)
             aek.append(yay)
             akoyu.append(yay)
-        yuvalar.append(teker_yuva(xc - s * PIN_DX, WZ, s, 20.15))
+        yuvalar.append(teker_yuva(xc - s * PIN_DX, WZ, s, 20.15, 0.1))          # agizda 0.6 cidar kalsin
 
 # tampon, vinc, ceki
 tampon = hull(box(142.0, 148.3, -25.0, 25.0, 15.0, 19.6), box(142.0, 146.6, -27.4, 27.4, 15.0, 19.6))
@@ -580,7 +580,7 @@ optik = box(KX + 4.6, KX + 5.2, KY - 3.4, KY + 1.0, Z + 6.6, Z + 9.25) + cylx(KX
 kule += optik
 NY, NZ = KY + 1.9, Z + 10.9
 # namlu yatagi: yuva cevresinde 0.8 cidar, alti 45 derece
-NB = 1.85
+NB = 2.05
 kule += hull(box(KX + 5.9, KX + 6.0, NY - NB, NY + NB, NZ - NB - 1.6, NZ + NB), box(KX + 6.0, KX + 7.6, NY - NB, NY + NB, NZ - NB, NZ + NB))
 kule += hull(box(KX + 3.2, KX + 6.0, KY + 3.3, KY + 3.4, NZ - NB - 0.35, Z + 12.6), box(KX + 3.2, KX + 6.0, KY + 3.3, NY + NB, NZ - NB, Z + 12.6))
 for y, z in ((KY - 4.7, Z + 7.0), (KY - 4.7, Z + 10.6)):
@@ -588,12 +588,20 @@ for y, z in ((KY - 4.7, Z + 7.0), (KY - 4.7, Z + 10.6)):
         kule += civata_y(x, z, -1, -y, 0.45)
 NX = KX + 7.6
 kule -= jk.yuva
-NH = 0.7 + CL
-kule -= box(NX - 4.0, NX + 0.1, NY - NH, NY + NH, NZ - NH, NZ + NH)
-kule -= hull(box(NX - 0.2, NX - 0.19, NY - NH, NY + NH, NZ - NH, NZ + NH), box(NX, NX + 0.1, NY - NH - 0.2, NY + NH + 0.2, NZ - NH - 0.2, NZ + NH + 0.2))
+# pim dik yamuk (alt 2.0, ust 0.4, boy 1.4): donuk halde yuvaya girmez
+PIM = CrossSection([[[-1.1, -0.7], [0.9, -0.7], [-0.7, 0.7], [-1.1, 0.7]]])
+
+
+def pim_prizma(kesit, x0, x1):
+    return kesit.translate([NY, NZ]).extrude(x1 - x0).transform([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0]])
+
+
+YUVA = PIM.offset(CL, JoinType.Miter, 4.0)
+kule -= pim_prizma(YUVA, NX - 4.0, NX + 0.1)
+kule -= hull(pim_prizma(YUVA, NX - 0.2, NX - 0.19), pim_prizma(YUVA.offset(0.2, JoinType.Round), NX, NX + 0.1))
 # namlu: kare kesit, yatik basilir
-namlu = box(NX - 3.8, NX + 11.6, NY - 0.7, NY + 0.7, NZ - 0.7, NZ + 0.7) + box(NX + 8.8, NX + 11.6, NY - 0.7, NY + 0.95, NZ - 0.7, NZ + 0.7)
-J.append(Joint("namlu: kare pim", "namlu", "kule", namlu ^ box(0, NX, -30, 30, 0, 90), None, (1, 0, 0), 3.8))
+namlu = pim_prizma(PIM, NX - 3.8, NX + 0.01) + box(NX, NX + 11.6, NY - 0.7, NY + 0.7, NZ - 0.7, NZ + 0.7) + box(NX + 8.8, NX + 11.6, NY - 0.7, NY + 0.95, NZ - 0.7, NZ + 0.7)
+J.append(Joint("namlu: yamuk pim", "namlu", "kule", namlu ^ box(0, NX, -30, 30, 0, 90), None, (1, 0, 0), 3.8))
 
 
 # ------------------------------------------------------------ boya (yalniz renk; baski geometrisini degistirmez)
