@@ -497,6 +497,9 @@ for s in (1, -1):
         aek.append(kab(82.6, 91.8, z, z + 0.8, s, 1.6, yon=-1))
     alt_bas = box(82.6, 91.8, s * (HW - 4.0), s * (HW + 1.6), 13.4, 14.6)       # en alt basamak
     alt_bas += box(83.0, 84.2, s * (HW - 3.6), s * (HW - 2.4), 13.4, 16.0) + box(90.2, 91.4, s * (HW - 3.6), s * (HW - 2.4), 13.4, 16.0)
+    for x in (83.0, 90.2):                                          # basamak destegi 45 derece (ters baski)
+        alt_bas += c_yz(cs([(s * (HW - 3.0), 14.5), (s * (HW + 1.6), 14.5), (s * (HW + 1.6), 14.6),
+                            (s * (HW - 1.1), 17.3), (s * (HW - 3.0), 17.3)]), x, x + 1.2)
     aek.append(alt_bas)
     akoyu.append(alt_bas)
     for x in (83.0, 92.8, 99.0, 104.5):
