@@ -120,6 +120,7 @@ for scr in bpy.data.screens:
             s.shading.type = 'SOLID'; s.shading.color_type = 'MATERIAL'
             s.region_3d.view_location = P["merkez"]; s.region_3d.view_distance = 330
             s.region_3d.view_rotation = Euler((math.radians(65), 0.0, math.radians(135)), 'XYZ').to_quaternion()
+sc.render.filepath = "//render.png"
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, AD + ".blend"), compress=True)
 if os.path.exists(os.path.join(OUT, AD + ".blend1")): os.remove(os.path.join(OUT, AD + ".blend1"))
 shutil.rmtree(LAY, ignore_errors=True)

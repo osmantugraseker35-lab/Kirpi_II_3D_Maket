@@ -444,7 +444,7 @@ vinc_kutu = box(143.0, 148.0, -5.0, 5.0, 10.6, 15.2)
 aek.append(vinc_kutu)
 akoyu.append(vinc_kutu ^ box(140, 150, -4.2, 4.2, 10.9, 14.8))
 aoyuk.append(box(146.2, 150, -3.6, 3.6, 11.2, 14.4))
-tambur = Manifold.cylinder(7.3, 1.6, 1.6, 48).rotate([-90, 0, 0]).translate([146.6, -3.65, 12.8])
+tambur = Manifold.cylinder(7.3, 1.63, 1.63, 48).rotate([-90, 0, 0]).translate([146.6, -3.65, 12.8])
 for y in np.arange(-2.6, 2.4, 1.0):
     tambur -= (Manifold.cylinder(0.4, 2.0, 2.0, 48) - Manifold.cylinder(0.4, 1.2, 1.2, 48)).rotate([-90, 0, 0]).translate([146.6, float(y), 12.8])
 asonra.append(tambur)
