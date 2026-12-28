@@ -43,7 +43,7 @@ Dingil aralığı (92,9 mm, yaklaşık 4,6 m), teker çapı (24,8 mm), cam, kap�
 0,4 mm uç, 0,12 mm katman, 3 duvar, %15 dolgu, destek yok. Her parça A1 mini ve Ender-3 V3 SE tablasına düz sığar.
 Cam kafesi ve panjur çıtaları 0,45–0,5 mm'dir; dış duvarı yavaş (20–30 mm/s) basın. Antenler ve kaput ucundaki çubuklar 1,1 mm çapındadır, temizlerken kırılabilir.
 Namlu çok küçüktür (1,4 x 1,4 x 15,4 mm), kenarlık ekleyin ya da yerine 1,4 mm kare çubuk kullanın (ucunu pah yuvasına girecek şekilde törpüleyin).
-`renksiz_STL` tek renk baskı içindir. Kamuflaj yalnız `renkli_OBJ` ve `renkli_GLB` dosyalarındadır.
+`renksiz_STL` tek renk baskı içindir. Kamuflaj yalnız `renkli_OBJ` ve `renkli_GLB` dosyalarındadır. Kum sRGB 200/150/90, yeşil 75/91/56; leke biçimleri BMC yan görselinden alındı.
 
 ## Geçmeler
 
