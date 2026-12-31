@@ -469,7 +469,7 @@ akoyu.append(halat)
 # burun yuzu alt farlar ve izgara
 aek.append(izgara_ek)
 aoyuk.append(izgara_oyuk)
-asonra.append(izgara_dilim)
+asonra.append(izgara_dilim - box(-20, 170, -50, 50, 31.4, 90))   # 31.5 citasindan 0.1 yaprak kaliyordu
 for s in (1, -1):
     for ya, yb, z0, z1, yl in ((17.2, 23.2, 26.6, 31.1, 20.2), (18.2, 24.2, 21.2, 25.6, 21.2)):
         y0, y1 = sorted((s * ya, s * yb))
