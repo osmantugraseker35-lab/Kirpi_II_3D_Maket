@@ -53,7 +53,7 @@ Wheelbase (92.9 mm, about 4.6 m), wheel diameter (24.8 mm) and the positions of 
 
 ## Printing
 
-0.4 mm nozzle, 0.12 mm layers, 3 walls, 15% infill, no supports. Every part fits flat on the A1 mini and Ender-3 V3 SE beds.
+0.4 mm nozzle, 0.12 mm layers, 3 walls, 15% infill, supports on only for `1_alt_sase`, `2_ust_govde`, `3_teker_5adet`, off for all other parts ([BASKI.md](BASKI.md)). Every part fits flat on the A1 mini and Ender-3 V3 SE beds.
 The window mesh and louvre slats are 0.45–0.5 mm; print the outer wall slowly (20–30 mm/s). The antennas and the rods at the tip of the hood are 1.1 mm in diameter and may break during cleanup.
 The barrel is very small (1.4 x 1.4 x 15.4 mm); add a brim or use a 1.4 mm square rod instead (file its end to fit the chamfered socket).
 `renksiz_STL` is for single-colour printing. The camouflage is only in the `renkli_OBJ` and `renkli_GLB` files. Sand sRGB 200/150/90, green 75/91/56; patch shapes were taken from the BMC side image.
@@ -167,7 +167,7 @@ Dingil aralığı (92,9 mm, yaklaşık 4,6 m), teker çapı (24,8 mm), cam, kap�
 
 ## Baskı
 
-0,4 mm uç, 0,12 mm katman, 3 duvar, %15 dolgu, destek yok. Her parça A1 mini ve Ender-3 V3 SE tablasına düz sığar.
+0,4 mm uç, 0,12 mm katman, 3 duvar, %15 dolgu, destek yalnız `1_alt_sase`, `2_ust_govde`, `3_teker_5adet` için açık, diğer parçalarda kapalı ([BASKI.md](BASKI.md)). Her parça A1 mini ve Ender-3 V3 SE tablasına düz sığar.
 Cam kafesi ve panjur çıtaları 0,45–0,5 mm'dir; dış duvarı yavaş (20–30 mm/s) basın. Antenler ve kaput ucundaki çubuklar 1,1 mm çapındadır, temizlerken kırılabilir.
 Namlu çok küçüktür (1,4 x 1,4 x 15,4 mm), kenarlık ekleyin ya da yerine 1,4 mm kare çubuk kullanın (ucunu pah yuvasına girecek şekilde törpüleyin).
 `renksiz_STL` tek renk baskı içindir. Kamuflaj yalnız `renkli_OBJ` ve `renkli_GLB` dosyalarındadır. Kum sRGB 200/150/90, yeşil 75/91/56; leke biçimleri BMC yan görselinden alındı.
